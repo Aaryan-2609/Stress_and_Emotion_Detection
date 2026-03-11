@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Stress Detection</title>
+
+<style>
+
+body{
+font-family:Poppins;
+background:linear-gradient(135deg,#667eea,#764ba2);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+color:white;
+}
+
+.card{
+background:rgba(255,255,255,0.15);
+padding:40px;
+border-radius:20px;
+text-align:center;
+}
+
+.value{
+font-size:40px;
+margin-top:10px;
+}
+
+.stress{
+font-size:28px;
+margin-top:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>🧠 Stress Detection (GSR)</h1>
+
+<h3>GSR Reading</h3>
+<div class="value" id="value">0</div>
+
+<h3>Stress Level</h3>
+<div class="stress" id="stress">---</div>
+
+</div>
+
+<script>
+
+function loadGSR(){
+
+fetch("/gsr_data")
+.then(res=>res.json())
+.then(data=>{
+
+document.getElementById("value").innerText = data.gsr_value
+document.getElementById("stress").innerText = data.stress_level
+
+})
+
+}
+
+setInterval(loadGSR,1000)
+
+</script>
+
+</body>
+</html>

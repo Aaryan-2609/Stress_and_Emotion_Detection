@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Live Emotion Detection</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 95%;
+            max-width: 900px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-weight: 300;
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 25px;
+        }
+
+        .video-frame {
+            border-radius: 15px;
+            overflow: hidden;
+            display: inline-block;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+
+        .video-frame img {
+            width: 100%;
+            max-width: 700px;
+            display: block;
+        }
+
+        .live-indicator {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #00ffcc;
+            font-weight: 500;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 30px;
+            text-decoration: none;
+            color: #fff;
+            font-size: 14px;
+            opacity: 0.9;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            .video-frame img {
+                max-width: 100%;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <h2>🎥 Live Video Emotion Detection</h2>
+        <p class="subtitle">Emoji updates in real-time based on AI predictions</p>
+
+        <div class="video-frame">
+            <img src="{{ url_for('video_feed') }}">
+        </div>
+
+        <div class="live-indicator">
+            ● LIVE — Emotion Detection Running
+        </div>
+
+        <a href="/" class="back-link">⬅ Back to Home</a>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Emotion AI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>🎭 Facial Emotion Recognition</h1>
+            <p class="subtitle">Analyze emotions in real-time using AI</p>
+
+            <div class="buttons">
+                <a href="/video_feed" class="btn primary">
+                    🎥 Live Video Mode
+                </a>
+
+                <a href="/capture" class="btn secondary">
+                    📸 Picture Capture Mode
+                </a>
+
+                <a href="/upload" class="btn tertiary">
+                    ⬆ Upload from Device
+                </a>
+                <a href="/gsr" class="btn tertiary">
+⚡ Stress Detection
+</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

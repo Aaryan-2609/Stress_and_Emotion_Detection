@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Capture Emotion</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 95%;
+            max-width: 800px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        video {
+            width: 100%;
+            max-width: 600px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        canvas {
+            display: none;
+        }
+
+        .btn {
+            margin-top: 20px;
+            padding: 14px 30px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 500;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .capture-btn {
+            background: #ffffff;
+            color: #667eea;
+        }
+
+        .capture-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+        }
+
+        #result {
+            margin-top: 25px;
+        }
+
+        #result h3 {
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        #result img {
+            width: 100px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+            text-decoration: none;
+            color: #fff;
+            font-size: 14px;
+            opacity: 0.9;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        .loading {
+            margin-top: 15px;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="card">
+            <h2>📸 Picture Capture Mode</h2>
+
+            <video id="video" autoplay></video>
+            <canvas id="canvas" width="600" height="450"></canvas>
+
+            <br>
+            <button class="btn capture-btn" onclick="captureAndSend()">
+                🎭 Capture & Predict
+            </button>
+
+            <div id="result"></div>
+
+            <a href="/" class="back-link">⬅ Back to Home</a>
+        </div>
+    </div>
+
+    <script>
+        const video = document.getElementById('video');
+        const canvas = document.getElementById('canvas');
+        const resultDiv = document.getElementById('result');
+
+        navigator.mediaDevices.getUserMedia({ video: true })
+            .then(stream => {
+                video.srcObject = stream;
+            })
+            .catch(err => {
+                resultDiv.innerHTML = "<p>Camera access denied ❌</p>";
+            });
+
+        function captureAndSend() {
+            resultDiv.innerHTML = '<p class="loading">Analyzing emotion... ⏳</p>';
+
+            const context = canvas.getContext('2d');
+            context.drawImage(video, 0, 0, canvas.width, canvas.height);
+            const imageData = canvas.toDataURL('image/jpeg');
+
+            fetch('/predict_picture', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ image: imageData })
+            })
+            .then(response => response.json())
+            .then(data => {
+                resultDiv.innerHTML = `
+                    <h3>Predicted Emotion: ${data.emotion}</h3>
+                    <img src="${data.emoji_path}">
+                `;
+            })
+            .catch(error => {
+                resultDiv.innerHTML = "<p>Something went wrong ❌</p>";
+            });
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,20 @@
+int gsrPin = A0;
+int gsrValue;
+
+void setup() {
+  Serial.begin(9600);
+}
+
+void loop() {
+
+  gsrValue = analogRead(gsrPin);
+
+  Serial.println(gsrValue);
+
+  delay(500);
+
+}
+
+
+
+pip install flask opencv-python tensorflow pillow pyserial

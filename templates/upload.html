@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Upload Emotion Image</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 95%;
+            max-width: 800px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        form {
+            margin-top: 20px;
+        }
+
+        .file-input {
+            margin-bottom: 20px;
+        }
+
+        input[type="file"] {
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            width: 100%;
+            max-width: 350px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .upload-btn {
+            margin-top: 10px;
+            padding: 12px 30px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 500;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #ffffff;
+            color: #667eea;
+        }
+
+        .upload-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+        }
+
+        .result-section {
+            margin-top: 30px;
+        }
+
+        .result-section h2 {
+            margin-bottom: 15px;
+        }
+
+        .preview-img {
+            width: 300px;
+            border-radius: 15px;
+            margin-top: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .emoji-img {
+            width: 100px;
+            margin-top: 10px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 30px;
+            text-decoration: none;
+            color: #fff;
+            font-size: 14px;
+            opacity: 0.9;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            .preview-img {
+                width: 100%;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <h1>⬆ Upload Image for Emotion Detection</h1>
+
+        <form method="POST" action="/predict_upload" enctype="multipart/form-data">
+            <div class="file-input">
+                <input type="file" name="file" accept="image/*" required>
+            </div>
+
+            <button type="submit" class="upload-btn">
+                🎭 Upload & Predict
+            </button>
+        </form>
+
+        {% if emotion %}
+        <div class="result-section">
+            <h2>Predicted Emotion: {{ emotion }}</h2>
+
+            {% if uploaded_image %}
+                <h3>Uploaded Image</h3>
+                <img src="data:image/jpeg;base64,{{ uploaded_image }}" class="preview-img">
+            {% endif %}
+
+            {% if emoji_path %}
+                <h3>Suggested Emoji</h3>
+                <img src="{{ emoji_path }}" class="emoji-img">
+            {% endif %}
+        </div>
+        {% endif %}
+
+        <a href="/" class="back-link">⬅ Back to Home</a>
+    </div>
+</div>
+
+</body>
+</html>
